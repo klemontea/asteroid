@@ -24,12 +24,12 @@ class Asteroid(CircleShape):
             return
         
         log_event("asteroid_split")
+        
+        rand = random.uniform(20, 50)
 
         asteroid_1 = Asteroid(self.position.x, self.position.y, self.radius - ASTEROID_MIN_RADIUS)
         asteroid_2 = Asteroid(self.position.x, self.position.y, self.radius - ASTEROID_MIN_RADIUS)
 
-        rand = random.uniform(20, 50)
-        
         asteroid_1.velocity = self.velocity.rotate(rand) * 1.2
         asteroid_2.velocity = self.velocity.rotate(-rand) * 1.2
         
